@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="theme-admin">
+    <div class="page-shell admin-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="grid-mask"></div>
+
+      <main class="admin-layout">
+        <section class="dashboard-header reveal rise">
+          <span class="eyebrow">Admin Panel</span>
+          <h1>Traffic and form completion overview</h1>
+          <p class="lead">
+            This dashboard shows how many people opened the application page and how many completed the form.
+          </p>
+        </section>
+
+        <section class="metrics-grid">
+          <article class="metric-card reveal rise">
+            <span>New Leads</span>
+            <strong id="metric-new">0</strong>
+          </article>
+          <article class="metric-card reveal rise-delay">
+            <span>Talked Leads</span>
+            <strong id="metric-talked">0</strong>
+          </article>
+          <article class="metric-card reveal rise-delay-2">
+            <span>Not Answered</span>
+            <strong id="metric-not-answered">0</strong>
+          </article>
+          <article class="metric-card reveal rise-delay-3">
+            <span>Completed</span>
+            <strong id="metric-completed">0</strong>
+          </article>
+        </section>
+
+        <section class="table-panel reveal rise-delay source-panel">
+          <div class="panel-header">
+            <span class="dot"></span>
+            <span class="panel-label">Traffic Sources</span>
+          </div>
+          <div id="sources-list" class="sources-list"></div>
+          <p id="source-filter-note" class="source-filter-note hidden">Filtered by source</p>
+        </section>
+
+        <section class="board-panel reveal float-in">
+          <div class="panel-header panel-header-board">
+            <div class="panel-header-main">
+              <span class="dot"></span>
+              <span class="panel-label">Lead Pipeline</span>
+            </div>
+            <button id="open-column-modal-button" class="column-button" type="button">Add Column</button>
+          </div>
+          <div id="lead-board" class="lead-board"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="column-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="column-modal-title">
+      <div class="modal-card">
+        <h2 id="column-modal-title">Column</h2>
+        <p>Enter a column name.</p>
+        <input id="column-modal-input" class="column-input modal-input" type="text" maxlength="40" placeholder="Column name" />
+        <div class="modal-actions">
+          <button id="cancel-column-modal" class="modal-button secondary" type="button">Cancel</button>
+          <button id="save-column-modal" class="modal-button danger" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h2 id="modal-title">Delete lead?</h2>
+        <p>Are you sure you want to delete this lead?</p>
+        <div class="modal-actions">
+          <button id="cancel-delete" class="modal-button secondary" type="button">No</button>
+          <button id="confirm-delete" class="modal-button danger" type="button">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="delete-column-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-column-title">
+      <div class="modal-card">
+        <h2 id="delete-column-title">Delete column?</h2>
+        <p>All leads inside this column will be deleted too.</p>
+        <div class="modal-actions">
+          <button id="cancel-delete-column" class="modal-button secondary" type="button">No</button>
+          <button id="confirm-delete-column" class="modal-button danger" type="button">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="archived-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="archived-modal-title">
+      <div class="modal-card archive-modal-card">
+        <h2 id="archived-modal-title">Archived Column</h2>
+        <p>Archived leads</p>
+        <div id="archived-modal-content" class="archive-modal-content"></div>
+        <div class="modal-actions">
+          <button id="close-archived-modal" class="modal-button secondary" type="button">Close</button>
+          <button id="restore-archived-column" class="modal-button danger" type="button">Restore Column</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/admin.js"></script>
+  </body>
+</html>

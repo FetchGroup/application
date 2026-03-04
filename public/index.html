@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="theme-app">
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="grid-mask"></div>
+
+      <main class="hero-layout">
+        <section class="hero-copy reveal rise">
+          <h1>Send your details.</h1>
+          <p class="lead">Short form. Quick reply.</p>
+          <div class="hero-line reveal rise-delay">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </section>
+
+        <section class="form-panel reveal float-in">
+          <div class="panel-shine"></div>
+          <div class="panel-header">
+            <span class="dot"></span>
+            <span class="panel-label">Application</span>
+          </div>
+
+          <form id="lead-form" class="lead-form">
+            <div class="input-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            </div>
+
+            <div class="input-group">
+              <label for="surname">Surname</label>
+              <input id="surname" name="surname" type="text" placeholder="Enter your surname" required />
+            </div>
+
+            <div class="input-group">
+              <label for="phone">Phone</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="+998 97 123 45 67"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="description">Description</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="Write briefly"
+                required
+              ></textarea>
+            </div>
+
+            <button id="submit-button" class="submit-button" type="submit">
+              <span class="button-text">Submit</span>
+              <span class="button-icon" aria-hidden="true">→</span>
+            </button>
+
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

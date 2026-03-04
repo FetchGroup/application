@@ -1,0 +1,13 @@
+{
+  "name": "instagram-lead-form",
+  "version": "1.0.0",
+  "description": "Instagram landing form with admin dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}
